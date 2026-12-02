@@ -1,4 +1,3 @@
-###ORIGINAL UPLOAD
 #include "efergy_cc1101.h"
 #include "esphome/core/helpers.h"
 
