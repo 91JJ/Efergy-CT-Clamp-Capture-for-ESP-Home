@@ -186,7 +186,7 @@ To help identify your transmitter, temporarily unplug the CT clamp's lead from t
 2. Place the Efergy transmitter next to the ESP32 and unplug the clamp's lead from the transmitter.
 3. Watch for a decoded packet reporting `0.0W`, for example `Packet tx=A123 0.000A 0.0W`. Note the value after `tx=`; this is the transmitter ID in hexadecimal.
 4. Observe several packets and check that the same ID repeatedly reports zero power. This helps identify your transmitter, but is not conclusive if another transmitter is also reporting zero.
-5. In your device YAML, replace `preferred_tx_id: "auto"` with the ID from the log, for example `preferred_tx_id: "0xA123"`. Use the `0x` prefix even for IDs containing only digits, so they are read as hexadecimal.
+5. In your device YAML, replace `preferred_tx_id: "auto"` with the ID from the log, for example `preferred_tx_id: "A123"`. If the ID contains only digits, add `0x` at the beginning (for example, `preferred_tx_id: "0x1234"`); otherwise it will be read as a decimal number rather than the hexadecimal value shown in the log.
 6. Reflash the ESP32 and reconnect the clamp's lead to the transmitter.
 7. Check the logs for decoded readings from the selected transmitter.
 
