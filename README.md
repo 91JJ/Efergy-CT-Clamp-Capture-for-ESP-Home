@@ -178,6 +178,20 @@ Most users only need to change:
 
 Leave `preferred_tx_id: "auto"` for first setup. Once you know your transmitter ID, you can set it to that fixed value in either hex or decimal form.
 
+## Finding your transmitter ID
+
+To help identify your transmitter, temporarily unplug the CT clamp's lead from the Efergy transmitter as described below. Leave the clamp itself in place; do not disconnect or handle mains wiring.
+
+1. Flash the ESP32 with `preferred_tx_id: "auto"` and open its ESPHome logs. Check for the `CC1101 ready` message.
+2. Place the Efergy transmitter next to the ESP32 and unplug the clamp's lead from the transmitter.
+3. Watch for a decoded packet reporting `0.0W`, for example `Packet tx=A123 0.000A 0.0W`. Note the value after `tx=`; this is the transmitter ID in hexadecimal.
+4. Observe several packets and check that the same ID repeatedly reports zero power. This helps identify your transmitter, but is not conclusive if another transmitter is also reporting zero.
+5. In your device YAML, replace `preferred_tx_id: "auto"` with the ID from the log, for example `preferred_tx_id: "0xA123"`. Use the `0x` prefix even for IDs containing only digits, so they are read as hexadecimal.
+6. Reflash the ESP32 and reconnect the clamp's lead to the transmitter.
+7. Check the logs for decoded readings from the selected transmitter.
+
+If you don't see the expected packets, restart the ESP32 after positioning the transmitter nearby; auto mode may have already locked onto another transmitter.
+
 ## What got simpler
 
 The user-facing YAML no longer needs:
